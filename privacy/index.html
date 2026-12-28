@@ -18,13 +18,14 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;color:v
 code{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:.9em}
 </style></head><body><div class="wrap"><header>
 <h1>StreamersClipsNation</h1>
-<p class="tag">Short-form clip editing and publishing for streaming creators.</p>
+<p class="tag">Short-form clip editing and publishing for streaming creators.<br>A brand of Mad Money Entertainment LLC.</p>
 <nav><a href="/">Home</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
 </header>
 <div class="draft"><strong>Draft.</strong> This page is a draft prepared for the account owner's
 review. Statements below describe SCN's current implementation and must be confirmed by the owner
 before being treated as final policy.</div>
 <h2>Privacy</h2>
+<p>StreamersClipsNation (SCN) is a brand operated by <strong>Mad Money Entertainment LLC</strong>. SCN is not separately incorporated. Mad Money Entertainment LLC is the data controller for the processing described here.</p>
 <h2>What is collected</h2>
 <table>
 <tr><th>Data</th><th>Source</th><th>Why</th></tr>
@@ -37,19 +38,42 @@ before being treated as final policy.</div>
 <p>Data is stored locally on hardware operated by the SCN owner. Tokens are held in the operating
 system's secure credential store (macOS Keychain) and are not written to source control, logs or
 any public location. SCN does not operate a cloud service that holds this data.</p>
+<h2>Data minimisation</h2>
+<p>SCN stores only the fields it actually uses. From a video list entry it keeps the post
+identifier and creation time; from the account it keeps the account identifier and display name.
+Everything else the API returns &mdash; titles, descriptions, thumbnails, share URLs, counts,
+embed markup &mdash; is discarded at the point of storage rather than kept and ignored.</p>
+
 <h2>Retention and deletion</h2>
-<p>SCN retains publication receipts for as long as the owner keeps them, as an operational audit
-record. There is no automatic retention period, and SCN does not claim one. The owner can delete
-any stored receipt or token at any time; email the <a href="/support/">support address</a> to
-request deletion.</p>
+<ul>
+<li><strong>Temporarily stored API responses are deleted after 30 days.</strong> This limit is
+enforced in SCN's code, not only stated here.</li>
+<li><strong>Publication audit records are retained.</strong> These are SCN's own operational
+history of what it published and when. They are not purged by the 30-day limit, because they are
+an audit trail rather than cached provider data.</li>
+<li>The owner can delete any stored record at any time; email the
+<a href="/support/">support address</a> to request deletion.</li>
+</ul>
 <h2>Sharing</h2>
 <p>SCN does not sell, share or transfer data obtained through the TikTok integration to third
 parties.</p>
 <h2>Revocation</h2>
 <p>Revoking SCN's access in TikTok account settings immediately stops SCN's ability to read the
-account. Tokens already stored are invalidated by TikTok and are deleted locally by the owner.</p>
+account. On revocation SCN purges every cached API response for that provider automatically.
+Removal of the stored credential itself is performed by the account owner: deletion from the
+system keychain is deliberately gated behind an operator safeguard and is not automated.</p>
+<h2>Hosting and third parties</h2>
+<p>This website is a static site hosted on <strong>GitHub Pages</strong> (GitHub, Inc.). It
+contains no accounts, forms, analytics or tracking, and collects nothing from visitors.</p>
+<p>Data from the TikTok integration is held on hardware operated by Mad Money Entertainment LLC,
+not on this website and not with any hosting provider.</p>
+<p>Separately from this integration, SCN uses a third-party social scheduling provider to publish
+clips to TikTok and Instagram, and the YouTube Data API to publish to YouTube. Those services
+receive the clips SCN publishes. They are not involved in the read-only verification described
+above, and the TikTok Display API integration sends them nothing.</p>
+
 <h2>Security</h2>
 <p>Credentials are stored in the macOS Keychain. Secrets are never placed in source control,
 logs, chat transcripts or any public page. Access is limited to the owner-operated machine.</p>
-<footer>StreamersClipsNation · Contact: streamersclipsnation@gmail.com</footer>
+<footer>StreamersClipsNation — a brand of <strong>Mad Money Entertainment LLC</strong><br>Contact: streamersclipsnation@gmail.com</footer>
 </div></body></html>
