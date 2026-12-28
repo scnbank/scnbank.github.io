@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamersClipsNation</title>
+<style>
+:root{--ink:#14161a;--mut:#5b6472;--line:#e3e6ea;--bg:#fff;--accent:#1b4ee8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:40px 22px 72px}
+header{border-bottom:1px solid var(--line);margin-bottom:34px;padding-bottom:18px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.1rem;margin:30px 0 8px}
+nav a{color:var(--accent);text-decoration:none;margin-right:16px;font-size:.93rem}
+nav a:hover{text-decoration:underline}
+.tag{color:var(--mut);font-size:.93rem;margin:0}
+.draft{background:#fff8e1;border:1px solid #f0d58c;padding:12px 14px;border-radius:6px;font-size:.9rem;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;color:var(--mut);font-size:.86rem}
+code{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:.9em}
+</style></head><body><div class="wrap"><header>
+<h1>StreamersClipsNation</h1>
+<p class="tag">Short-form clip editing and publishing for streaming creators.</p>
+<nav><a href="/">Home</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+</header>
+<h2>What SCN does</h2>
+<p>StreamersClipsNation (SCN) edits short vertical clips from long-form streaming footage and
+publishes them to the SCN-owned accounts on TikTok, Instagram Reels and YouTube Shorts.</p>
+
+<h2>The TikTok integration</h2>
+<p>SCN uses the TikTok Display API for one purpose: <strong>to confirm that a clip SCN published
+to SCN's own TikTok account actually exists and is publicly viewable.</strong></p>
+<p>Today SCN's scheduling provider reports only that a post was <em>sent</em>. That is not the same
+as the post being publicly playable, and SCN does not want to record one as if it were the other.
+The integration closes that gap by reading back the account's own published video list.</p>
+<table>
+<tr><th>Requested scope</th><th>Why</th></tr>
+<tr><td><code>user.info.basic</code></td><td>Confirm which account was authorised, so a receipt is tied to the right account.</td></tr>
+<tr><td><code>video.list</code></td><td>Read the authorising account's own public video list to confirm a specific published clip exists.</td></tr>
+</table>
+<p><strong>SCN does not request posting, editing or deletion scopes.</strong> The integration is
+read-only. Publishing continues through SCN's existing scheduling provider and is unchanged.</p>
+
+<h2>Who uses it</h2>
+<p>The integration is operated by SCN for SCN's own account. It is not a consumer product and has
+no end users other than the account owner.</p>
+<footer>StreamersClipsNation · Contact: streamersclipsnation@gmail.com</footer>
+</div></body></html>
