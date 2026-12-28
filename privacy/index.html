@@ -11,7 +11,6 @@ h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.1rem;margin:30px 0 8px}
 nav a{color:var(--accent);text-decoration:none;margin-right:16px;font-size:.93rem}
 nav a:hover{text-decoration:underline}
 .tag{color:var(--mut);font-size:.93rem;margin:0}
-.draft{background:#fff8e1;border:1px solid #f0d58c;padding:12px 14px;border-radius:6px;font-size:.9rem;margin:18px 0}
 table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
 td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 footer{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;color:var(--mut);font-size:.86rem}
@@ -21,19 +20,21 @@ code{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:.9em}
 <p class="tag">Short-form clip editing and publishing for streaming creators.<br>A brand of Mad Money Entertainment LLC.</p>
 <nav><a href="/">Home</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
 </header>
-<div class="draft"><strong>Draft.</strong> This page is a draft prepared for the account owner's
-review. Statements below describe SCN's current implementation and must be confirmed by the owner
-before being treated as final policy.</div>
 <h2>Privacy</h2>
+<p class="tag">Effective 28 December 2026. Last updated 28 December 2026.</p>
 <p>StreamersClipsNation (SCN) is a brand operated by <strong>Mad Money Entertainment LLC</strong>. SCN is not separately incorporated. Mad Money Entertainment LLC is the data controller for the processing described here.</p>
 <h2>What is collected</h2>
 <table>
 <tr><th>Data</th><th>Source</th><th>Why</th></tr>
 <tr><td>TikTok account identifier and display name</td><td><code>user.info.basic</code></td><td>Tie a publication receipt to the correct account</td></tr>
-<tr><td>Public video list entries for the authorising account (post ID, and the metadata TikTok returns with it)</td><td><code>video.list</code></td><td>Confirm a published clip exists and is publicly viewable</td></tr>
+<tr><td>Public video list entries for the authorising account &mdash; <strong>post identifier and creation time only</strong></td><td><code>video.list</code></td><td>Confirm a published clip exists in that account's public video records</td></tr>
 <tr><td>OAuth access and refresh tokens</td><td>TikTok OAuth</td><td>Maintain authorised read access</td></tr>
 </table>
 <p>SCN does not collect data about any account other than the one that authorises the integration.</p>
+<p><strong>What a confirmation means.</strong> SCN reads the authorising account's own records
+using that account's own authorisation. A confirmation means the post exists in those records.
+It is <strong>not</strong> a check of what an anonymous visitor can see or play, and SCN does not
+describe it as one.</p>
 <h2>Where it is stored</h2>
 <p>Data is stored locally on hardware operated by the SCN owner. Tokens are held in the operating
 system's secure credential store (macOS Keychain) and are not written to source control, logs or
@@ -46,8 +47,10 @@ embed markup &mdash; is discarded at the point of storage rather than kept and i
 
 <h2>Retention and deletion</h2>
 <ul>
-<li><strong>Temporarily stored API responses are deleted after 30 days.</strong> This limit is
-enforced in SCN's code, not only stated here.</li>
+<li><strong>Temporarily stored API responses are deleted after 30 days.</strong> The limit is
+applied in SCN's code when the cache-maintenance and validation routine runs, or when the owner
+runs a purge. SCN operates no background service, so entries that have passed the limit can
+remain on the owner's machine until one of those runs.</li>
 <li><strong>Publication audit records are retained.</strong> These are SCN's own operational
 history of what it published and when. They are not purged by the 30-day limit, because they are
 an audit trail rather than cached provider data.</li>
@@ -58,13 +61,35 @@ an audit trail rather than cached provider data.</li>
 <p>SCN does not sell, share or transfer data obtained through the TikTok integration to third
 parties.</p>
 <h2>Revocation</h2>
-<p>Revoking SCN's access in TikTok account settings immediately stops SCN's ability to read the
-account. On revocation SCN purges every cached API response for that provider automatically.
-Removal of the stored credential itself is performed by the account owner: deletion from the
-system keychain is deliberately gated behind an operator safeguard and is not automated.</p>
+<p>Revoking SCN's access in TikTok account settings ends SCN's authorisation to read the
+account.</p>
+<p><strong>SCN does not subscribe to revocation notifications from TikTok.</strong> TikTok
+offers such notifications to applications that configure a callback endpoint; SCN has not
+configured one and does not operate a service to receive them. SCN therefore does not detect
+revocation on its own, and does not claim to.</p>
+<p>Clearing data SCN already holds is an explicit step the account owner initiates after
+revoking: it purges the cached API responses SCN holds for that provider in the environment it
+is run against. SCN's cleanup routine has been exercised against its TikTok Sandbox
+configuration.</p>
+<p>Removal of the stored credential is a further, separate action by the account owner &mdash;
+deletion from the system keychain is deliberately gated behind an operator safeguard and is not
+automated, and the owner removes the credentials for the relevant environment. Where that
+removal cannot be completed, SCN reports it as not done rather than reporting a success it did
+not achieve.</p>
 <h2>Hosting and third parties</h2>
-<p>This website is a static site hosted on <strong>GitHub Pages</strong> (GitHub, Inc.). It
-contains no accounts, forms, analytics or tracking, and collects nothing from visitors.</p>
+<p>This website is a static site hosted on <strong>GitHub Pages</strong> (GitHub, Inc.). SCN
+adds no accounts, forms, analytics or tracking to it, and SCN itself receives nothing from
+visitors.</p>
+<p>If someone emails SCN's support address, SCN receives whatever that message contains &mdash;
+the sender's email address and anything written in it &mdash; and keeps it only as long as
+needed to handle the request. That is correspondence the sender chose to send, and is separate
+from visitor telemetry: SCN places no analytics or tracking on this site.</p>
+<p>GitHub, as the host, does log visitor data independently of SCN: GitHub's documentation
+states that when a GitHub Pages site is visited, the visitor's IP address is logged and stored
+for security purposes, whether or not the visitor is signed in to GitHub. That logging is
+GitHub's, is governed by the
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+Privacy Statement</a>, and SCN has no access to it.</p>
 <p>Data from the TikTok integration is held on hardware operated by Mad Money Entertainment LLC,
 not on this website and not with any hosting provider.</p>
 <p>Separately from this integration, SCN uses a third-party social scheduling provider to publish
@@ -73,7 +98,13 @@ receive the clips SCN publishes. They are not involved in the read-only verifica
 above, and the TikTok Display API integration sends them nothing.</p>
 
 <h2>Security</h2>
-<p>Credentials are stored in the macOS Keychain. Secrets are never placed in source control,
-logs, chat transcripts or any public page. Access is limited to the owner-operated machine.</p>
+<p>Credentials are stored in the macOS Keychain, written through the operating system's own
+Security framework so that no secret is passed on a command line. Every write is verified by
+reading the stored value back; a write that cannot be verified is treated as a failure rather
+than a success. Secrets are never placed in source control, logs, chat transcripts or any public
+page. Access is limited to the owner-operated machine.</p>
+<p>Access tokens are short-lived and are renewed using a refresh token. SCN uses the lifetimes
+the provider returns rather than assuming a schedule, and records only the non-secret duration
+and the time it was observed.</p>
 <footer>StreamersClipsNation — a brand of <strong>Mad Money Entertainment LLC</strong><br>Contact: streamersclipsnation@gmail.com</footer>
 </div></body></html>
